@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Análisis de casos de uso para agentes de IA · Samán</title>
+<meta name="description" content="Análisis de Samán sobre casos de uso para agentes de IA en el back-office.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://samantech.com.co/casos-de-uso-ia">
+<meta property="og:title" content="Análisis de casos de uso para agentes de IA · Samán">
+<meta property="og:description" content="Análisis de Samán sobre casos de uso para agentes de IA en el back-office.">
+<meta property="og:image" content="https://samantech.com.co/assets/images/og-saman.png">
+<meta property="og:url" content="https://samantech.com.co/casos-de-uso-ia">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#262451;--muted:#4d5170;--acc:#4f46e5;--soft:#eeedfd;--line:#e9e9f3;--bg:#f7f7fc}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--muted);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.65}
+.wrap{max-width:780px;margin:0 auto;padding:32px 16px 64px}
+.cover{padding:24px 0 8px}
+.logo{height:30px;display:block;margin-bottom:40px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(32px,6vw,48px);line-height:1.1;letter-spacing:-.03em;color:var(--ink);margin:0 0 18px}
+.acc{color:var(--acc)}
+.meta{font-size:15px}
+main{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,48px);min-width:0}
+.layout{display:grid;grid-template-columns:1fr;gap:24px;margin-top:32px}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+nav.toc{font-size:15px}
+nav.toc details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+nav.toc summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none}
+nav.toc summary::-webkit-details-marker{display:none}
+nav.toc .tl{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+nav.toc ul{margin:10px 0 0}
+nav.toc li{padding:0;margin:0}
+nav.toc li::before{display:none}
+nav.toc a{display:flex;gap:10px;align-items:baseline;color:var(--muted);text-decoration:none;padding:7px 10px;border-radius:8px;line-height:1.35;border-left:2px solid transparent}
+nav.toc a:hover{background:var(--soft);color:var(--ink)}
+nav.toc a.on{color:var(--acc);font-weight:600;background:var(--soft)}
+nav.toc li.grp{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);padding:14px 10px 4px}
+nav.toc li.sub a{padding-left:14px}
+.num{flex:none;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:700;text-align:center;line-height:20px}
+@media(min-width:1040px){.wrap{max-width:1140px}.layout{grid-template-columns:260px 1fr;gap:40px}
+ nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto}
+ nav.toc details{background:transparent;border:0;padding:0}
+ nav.toc summary{pointer-events:none}}
+section+section,section+details,details+section{margin-top:48px}
+details+details{margin-top:16px}
+section h2{margin-top:0}
+details.case{border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+details.case>summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:center;padding:22px 24px}
+details.case>summary::-webkit-details-marker{display:none}
+details.case>summary h2{margin:0 0 4px}
+details.case>summary h2::after{display:none}
+details.case>summary p.client{margin:0}
+.st{flex:1;min-width:0}
+.chev{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);position:relative;transition:transform .2s}
+.chev::before{content:"";position:absolute;left:50%;top:45%;width:10px;height:10px;border-right:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:translate(-50%,-50%) rotate(45deg)}
+details.case[open]>summary .chev{transform:rotate(180deg)}
+details.case>summary:hover .chev{background:var(--soft)}
+details.case .cb{padding:4px 24px 24px;background:#fff;border-radius:0 0 16px 16px;border-top:1px solid var(--line);padding-top:20px}
+.hint{font-size:14px;margin:-4px 0 0}
+h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(24px,4vw,30px);line-height:1.2;letter-spacing:-.02em;color:var(--ink);margin:56px 0 14px}
+main>h2:first-child{margin-top:0}
+h2::after{content:"";display:block;width:40px;height:3px;border-radius:2px;background:var(--acc);margin-top:12px}
+h3{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);font-size:20px;margin:32px 0 10px}
+
+
+p.client{font-style:italic;margin:-2px 0 18px}
+p{margin:0 0 14px}
+strong{color:var(--ink);font-weight:600}
+a{color:var(--acc)}
+ul{padding-left:0;margin:0 0 16px;list-style:none}
+ul li{position:relative;padding-left:22px;margin-bottom:7px}
+ul li::before{content:"";position:absolute;left:4px;top:.66em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+ol{padding-left:0;margin:0 0 16px;list-style:none;counter-reset:n}
+ol li{position:relative;padding-left:36px;margin-bottom:10px;counter-increment:n}
+ol li::before{content:counter(n);position:absolute;left:0;top:.15em;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:24px}
+figure{margin:20px 0 24px}
+figure img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+.tw{overflow-x:auto;margin:8px 0 20px;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--soft);color:var(--ink);font-weight:600;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+footer{text-align:center;font-size:14px;margin-top:32px}
+</style></head><body><div class="wrap">
+<header class="cover">
+<img class="logo" src="assets/images/casos-ia/logo.png" alt="Samán">
+<div class="eyebrow">Rewire / Samán</div>
+<h1>Análisis de casos de uso para <span class="acc">agentes de IA.</span></h1>
+<div class="meta">4 de diciembre de 2026 · Esteban Aguel</div>
+</header>
+<div class="layout"><nav class="toc" aria-label="Contenido"><details id="tocd" open><summary><span class="tl">Contenido</span></summary><ul><li><a href="#intro">Introducción</a></li>
+<li><a href="#por-que-los-procesos-presentados-son-bue">Por qué los procesos presentados son buenos candidatos</a></li>
+<li><a href="#como-se-comparan-los-10-casos">Cómo se comparan los 10 casos</a></li>
+<li><a href="#tareas-determinadas-para-un-agente-de-ia">Tareas determinadas para un agente de IA</a></li>
+<li><a href="#cual-es-el-valor-de-incorporar-agentes-e">¿Cuál es el valor de incorporar agentes en los procesos?</a></li>
+<li class="grp">Los 3 casos</li>
+<li class="sub"><a href="#caso-1"><span class="num">1</span>Faltantes de ingredientes</a></li>
+<li class="sub"><a href="#caso-2"><span class="num">2</span>Facturas objetadas</a></li>
+<li class="sub"><a href="#caso-3"><span class="num">3</span>Pagos sin aplicar</a></li>
+<li><a href="#propuesta-de-colaboracion-y-proximos-pas">Propuesta de colaboración y próximos pasos</a></li></ul></details></nav>
+<main><section id="intro"><p>Los 10 casos de procesos mejorados compartidos por Rewire tienen potencial de incorporar IA en los flujos para maximizar el impacto a las empresas. Si bien en diferentes grados, todos los casos comparten ciertos rasgos que los hacen viables y se pueden dividir en tareas determinadas para un agente. El valor de incorporar agentes en estos proceso va más allá del ahorro en tiempo administrativo: reduce errores, captura oportunidades que se pierden hoy, y mejoran la visibilidad de gerencia para toma de decisiones. </p>
+<p>A continuación presentamos un análisis general de qué hace un caso de uso idóneo para la aplicación de IA, y en qué tipo de casos se ve un potencial mayor de impacto vs. otros. Asimismo, presentamos una propuesta concreta de aplicación de IA para los 3 casos seleccionados, y posibles pasos a seguir. </p>
+</section>
+<section id="por-que-los-procesos-presentados-son-bue"><h2>Por qué los procesos presentados son buenos candidatos</h2>
+<p>Los casos presentados comparten rasgos que hacen que incorporar agentes tenga sentido:</p>
+<ul>
+<li><strong>Se repiten con algo de frecuencia.</strong> Situaciones que ocurren todos los días, semanas o meses y con cierto grado de volumen, lo cual justifica una inversión inicial. </li>
+<li><strong>Múltiples fuentes de información como insumo al proceso.</strong> Los casos involucran correos, PDF, extractos, respuestas de proveedores, diferentes referencias para un mismo ítem, etc. En muchos casos, esta información es no estructurada, escrita en lenguaje natural, para lo cual agentes de IA sobresalen. </li>
+<li><strong>Cada tarea vale poco, pero ocupa a personal calificado.</strong> Las tareas son de poco valor a nivel individual, pero consumen tiempo valioso de un analista o un comprador con experiencia.</li>
+<li><strong>Un error es costoso.</strong> Cometer un error en un proceso puede resultar en un cliente insatisfecho, facturación perdida o una mancha sobre la reputación de la empresa. Es por esto que hoy se asigna tiempo administrativo valioso en estos procesos manuales.</li>
+</ul>
+</section>
+<section id="como-se-comparan-los-10-casos"><h2>Cómo se comparan los 10 casos</h2>
+<p>Calificamos cada caso en los cuatro rasgos de arriba, en tres niveles: bajo, medio y alto para determinar el potencial de impacto de incorporar IA en los flujos. </p>
+<figure><img src="assets/images/casos-ia/comparacion-casos.png" alt="Potencial de cada caso para incorporar agentes de IA" loading="lazy"></figure>
+
+<p>Esta clasificación es una aproximación basada en la información proveída por Rewire, y posiblemente pueda variar en cuanto se profundice en el estudio de cada caso.</p>
+</section>
+<section id="tareas-determinadas-para-un-agente-de-ia"><h2>Tareas determinadas para un agente de IA</h2>
+<p>En los casos presentados, el trabajo generalmente se puede dividir en cuatro tareas que se le asignan a sub-agentes especializados. Asignar tareas a agentes parametrizados con habilidades ('skills') específicas logra un mayor grado de exactitud en sus respuestas, y reduce el costo en tokens. Los sub-agentes interactúan entre sí para llevar cada proceso de principio a fin.</p>
+<figure><img src="assets/images/casos-ia/tareas-agente.png" alt="Las cuatro tareas del agente, cada una con su color" loading="lazy"></figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Qué hace el sub-agente</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Comunicar</strong></td>
+<td>Escribe a otras áreas o a terceros para pedir o confirmar información. Hace seguimiento, insiste y escala cuando no encuentra respuesta satisfactoria.</td>
+<td>Preguntar a tres proveedores si tienen el ingrediente que faltó.</td>
+</tr>
+<tr>
+<td><strong>Recopilar</strong></td>
+<td>Reúne información de varias fuentes (sub-agente de comunicar, bases de datos internas, contratos, convenios, extractos, correos), la organiza en un expediente y verifica que esté completo.</td>
+<td>Juntar la factura, los soportes y el convenio de una objeción.</td>
+</tr>
+<tr>
+<td><strong>Interpretar y recomendar</strong></td>
+<td>Lee el expediente, decide si debe escalar y propone una acción con soporte.</td>
+<td>Sugerir a qué póliza aplicar un pago y por qué.</td>
+</tr>
+<tr>
+<td><strong>Actuar</strong></td>
+<td>Ejecuta la acción aprobada en el sistema: emite la orden de compra, radica la respuesta o registra la nota crédito.</td>
+<td>Enviar la orden de compra al proveedor elegido.</td>
+</tr>
+</tbody>
+</table></div>
+<p>En los pilotos proponemos que el agente llegue hasta <strong>recomendar</strong>, y que una persona apruebe cada acción. </p>
+</section>
+<section id="cual-es-el-valor-de-incorporar-agentes-e"><h2>¿Cuál es el valor de incorporar agentes en los procesos?</h2>
+<p>El valor de incorporar agentes de IA en los procesos va desde lo más tangible -- ahorro en costo administrativo--, hasta lo intangible pero que puede ser transformador para la empresa.  </p>
+<ol>
+<li><strong>Menos trabajo manual.</strong> El equipo calificado dedica menos horas a buscar, cruzar y perseguir información, y ese tiempo pasa a tareas de mayor valor. Por ejemplo, si la aplicación de pagos ocupa hoy a dos personas de tiempo completo y el agente resuelve la mayor parte de la investigación, una persona y media podría dedicarse a la relación con los clientes. </li>
+<li><strong>Captura de oportunidades.</strong> Se reducen los errores operativos y administrativos que hoy cuestan dinero: facturas que no se cobran, pagos que quedan sin aplicar, platos que no salen porque faltó un ingrediente y comensales que no vuelven. </li>
+<li><strong>Más visibilidad para decidir.</strong> La información de cada proceso pasa de estar en correos, WhatsApps o Excel a una base de datos centralizada con su historia, causa y su resultado. Con esta información, gerencia puede decidir qué está funcionando y qué no. Por ejemplo, se puede descubrir que pediatría tiene más facturas objetadas que otras áreas, y que su forma de resolverlas se puede volver un flujo estándar.</li>
+</ol>
+<p>A continuación, revisamos el potencial de los primeros 3 casos propuestos por Rewire, con un bosquejo inicial de un agente.</p>
+</section>
+<details class="case" id="caso-1"><summary><div class="st"><div class="eyebrow">Caso 1</div><h2>Faltantes de ingredientes</h2><p class="client">Grupo de restaurantes con varias marcas</p></div><span class="chev" aria-hidden="true"></span></summary><div class="cb">
+<p><strong>Objetivos.</strong> </p>
+<ul>
+<li>Minimizar los ingredientes faltantes en cocina</li>
+<li>Reducir el tiempo manual que compras invierte en resolver cada faltante</li>
+</ul>
+<p><strong>Hoy, con el proceso ya mejorado.</strong> El restaurante envía la orden de compra al proveedor. El proveedor confirma la orden y reporta faltantes-- lo cual 70% no lo hacía a tiempo. Compras tramita el faltante y emite una nueva orden a otro proveedor, y el ciclo se repite. El 35% de las requisiciones terminaban siendo urgentes.</p>
+<p><strong>Con el agente.</strong> El agente se ubica entre la cocina, los proveedores y Compras:</p>
+<figure><img src="assets/images/casos-ia/caso-1-faltantes.png" alt="Caso 1: el agente busca alternativas antes de que falten" loading="lazy"></figure>
+
+<ol>
+<li><strong>Monitoreo continuo de los pedidos</strong>. Vigila los pedidos emitidos por cocina y las respuestas de los proveedores, y compara lo confirmado con lo pedido. Si un proveedor no responde a tiempo, le escribe y le insiste.</li>
+<li><strong>Aclara referencias y sustituciones</strong>. Cuando hace falta, le aclara a la cocina a qué referencia corresponde un ingrediente pedido por su nombre de cocina y le propone sustituciones. La cocina decide si aprueba la sustitución.</li>
+<li><strong>Busca y confirma con otros proveedores</strong>. Consulta a otros proveedores por los ingredientes con riesgo de no llegar, antes de que el faltante sea urgente. Confirma inventario, precio y plazo.</li>
+<li><strong>Recomienda la mejor opción</strong>. Le presenta a Compras la mejor alternativa, con su evidencia, y deja lista la nueva orden de compra.</li>
+<li><strong>Emite la orden de compra</strong>. Compras aprueba la orden y el agente la envía al proveedor elegido.</li>
+</ol>
+<p>En todo momento el agente monitorea pedidos, respuestas de proveedores e inventario, y verifica que la información de cada faltante esté completa.</p>
+<p><strong>Requerimiento de datos</strong></p>
+<ul>
+<li>Lista interna de ingredientes codificados, con los nombres que usa cada cocina.</li>
+<li>Historial de compras por proveedor contra esa lista.</li>
+<li>Base de proveedores habilitados con contactos actualizados.</li>
+<li>Acceso al sistema contable / ERP para generar órdenes de compra y leer el inventario.</li>
+</ul>
+<p><strong>Qué mediríamos.</strong> </p>
+<ul>
+<li>Tiempo para encontrar una alternativa </li>
+<li>Porcentaje de requerimientos urgentes resueltos a tiempo</li>
+<li>Número de faltantes que llegan a la cocina sin aviso.</li>
+</ul>
+<p><strong>Módulos que se pueden sumar después.</strong></p>
+<ul>
+<li>Pedidos desde la cocina, tanto los recurrentes como los urgentes, por los canales que ya usa el equipo (por ejemplo, WhatsApp).</li>
+<li>Control de recepción: confirmar que el pedido llegó completo y a tiempo, actualizar inventario y gestionar reclamos.</li>
+</ul>
+</div></details>
+<details class="case" id="caso-2"><summary><div class="st"><div class="eyebrow">Caso 2</div><h2>Facturas objetadas</h2><p class="client">Red de clínicas con operación nacional</p></div><span class="chev" aria-hidden="true"></span></summary><div class="cb">
+<p><strong>Objetivos.</strong> </p>
+<ul>
+<li>Aumentar cobros al responder las objeciones de las aseguradoras de manera acertada </li>
+<li>Reducir trabajo manual en la operación y las interrupciones que hoy genera cada objeción</li>
+</ul>
+<p><strong>Hoy.</strong> Cada objeción exige buscar la factura, reunir soportes, revisar el convenio y decidir si se corrige, se responde o se vuelve a radicar. La información está repartida entre la clínica, Cuentas Médicas y Cartera, y algunas correcciones tardan días o semanas.</p>
+<p><strong>Con el agente.</strong></p>
+<figure><img src="assets/images/casos-ia/caso-2-objeciones.png" alt="Caso 2: el agente entrega el expediente listo para radicar" loading="lazy"></figure>
+
+<ol>
+<li><strong>Lee la objeción.</strong> Lee la objeción que llega al buzón, entiende la causal y define qué documentos necesita.</li>
+<li><strong>Arma el expediente.</strong> Recopila la factura, los soportes, el convenio con la aseguradora y las decisiones tomadas antes en casos parecidos, y verifica que el expediente esté completo. Lee todo, incluso detalles que a una persona se le pueden pasar.</li>
+<li><strong>Pide lo que falta e insiste.</strong> Le pide a la clínica, a Cartera o a Cuentas Médicas lo que falte y hace seguimiento. Escala al personal en caso de no ser exitoso en recopilar toda la información necesaria.</li>
+<li><strong>Revisa, valida y escala.</strong> Revisa la información contra el convenio y los casos anteriores, y escala lo que no pueda resolver.</li>
+<li><strong>Recomienda.</strong> Entrega un expediente listo para radicar, con un borrador de respuesta y su recomendación.</li>
+</ol>
+<p><strong>Tablero</strong> dinámico que muestra en qué va cada objeción permite a gerencia reaccionar a tiempo y tener visibilidad de todos los casos.</p>
+<p><strong>Quién decide.</strong> Cuentas Médicas valida y aprueba la respuesta. Cartera decide sobre las notas crédito.</p>
+<p><strong>Requerimiento de datos</strong></p>
+<ul>
+<li>Convenios vigentes con cada aseguradora, en una base actualizada.</li>
+<li>Historial de objeciones con su expediente y la decisión final, para que el agente aprenda cómo se han resuelto.</li>
+<li>Acceso de lectura al buzón de objeciones y a los sistemas de facturación y cartera.</li>
+</ul>
+<p><strong>Qué mediríamos.</strong> </p>
+<ul>
+<li>Tiempo de recibo a respuesta </li>
+<li>Porcentaje de devoluciones repetidas </li>
+<li>Valor recuperado, como porcentaje de valor objetado</li>
+</ul>
+</div></details>
+<details class="case" id="caso-3"><summary><div class="st"><div class="eyebrow">Caso 3</div><h2>Pagos sin aplicar</h2><p class="client">Aseguradora con clientes empresariales</p></div><span class="chev" aria-hidden="true"></span></summary><div class="cb">
+<p><strong>Objetivos.</strong> </p>
+<ul>
+<li>Aplicar correctamente más pagos, más rápido</li>
+<li>Reducir el trabajo manual de Operaciones y Cartera</li>
+</ul>
+<p><strong>Hoy.</strong> Algunas transferencias llegan sin referencia clara o solo con el NIT. Operaciones cruza extractos, pólizas y movimientos históricos, mientras Cartera puede seguir viendo como pendiente una obligación ya pagada. Ya se implementaron reglas que de coincidencias por monto, fecha, NIT y póliza.</p>
+<p><strong>Con el agente.</strong> El agente complementa las reglas ya implementadas:</p>
+<figure><img src="assets/images/casos-ia/caso-3-pagos.png" alt="Caso 3: el agente resuelve los casos ambiguos" loading="lazy"></figure>
+
+<ol>
+<li><strong>Aplica las reglas.</strong> Las reglas resuelven los pagos claros y se envían como sugerencia directa al analista.</li>
+<li><strong>Interpreta.</strong> Los pagos que siguen ambiguos pasan al agente, que interpreta qué puede haber pasado: un pago parcial, varias pólizas en una transferencia, un NIT de un tercero, etc. Utiliza patrones de aplicación de pagos históricos y razona para determinar si puede recomendar o requiere más información.</li>
+<li><strong>Busca y pide lo que falta.</strong> Busca en extractos, comprobantes y documentos. Cuando le falta información le escribe al cliente para pedir una aclaración.</li>
+<li><strong>Recomienda.</strong> Recomienda dónde aplicar el pago, con la evidencia de cada coincidencia. Marca el grado de confianza en su recomendación para referencia del analista.</li>
+</ol>
+<p><strong>Quién decide.</strong> El analista decide dónde aplicar el pago.</p>
+<p><strong>Requerimiento de datos</strong></p>
+<ul>
+<li>Base de clientes, pólizas y contratos actualizada.</li>
+<li>Historial de transacciones y de cómo se aplicaron los pagos en el pasado.</li>
+<li>Acceso a extractos bancarios y comprobantes.</li>
+</ul>
+<p><strong>Qué mediríamos.</strong> </p>
+<ul>
+<li>Tiempo de procesamiento de pago ambiguo desde recibo hasta su aplicación</li>
+<li>Porcentaje de recomendaciones acertadas del agente</li>
+</ul>
+</div></details>
+<section id="propuesta-de-colaboracion-y-proximos-pas"><h2>Propuesta de colaboración y próximos pasos</h2>
+<p>Creemos que hay una oportunidad en colaborar para desarrollar procesos y agentes que generen impacto a sus clientes. Proponemos los siguientes pasos:</p>
+<ol>
+<li>Evaluar y escoger un caso de uso para pilotear. En esta decisión entrarían  disposición del cliente, potencial real de impacto (volumen y costo), entre otros.</li>
+<li>Diagnóstico detallado del problema y alcance de la solución. Incluye entender el paso a paso del flujo, dónde están los dolores más grandes y la estructura de datos existentes.</li>
+<li>Diseño y desarrollo del agente. Con base en el diagnóstico, diseñar y desarrollar un agente que resuelva el problema seleccionado.</li>
+<li>Implementación y medición de resultados. Se implementaría de manera controlada -- primero en paralelo al proceso existente antes de incorporar el agente por completo.</li>
+</ol></section></main></div>
+<footer>Samán · <a href="https://samantech.com.co">samantech.com.co</a></footer>
+</div>
+<script>
+(function(){
+ var mq=window.matchMedia('(min-width:1040px)'),tocd=document.getElementById('tocd');
+ function setToc(){ if(mq.matches) tocd.open=true; }
+ setToc(); mq.addEventListener&&mq.addEventListener('change',setToc);
+ if(!mq.matches) tocd.open=false;
+ function openHash(){var el=document.getElementById(location.hash.slice(1)); if(el&&el.tagName==='DETAILS') el.open=true;}
+ document.querySelectorAll('nav.toc a').forEach(function(a){a.addEventListener('click',function(){
+   var el=document.getElementById(a.getAttribute('href').slice(1)); if(el&&el.tagName==='DETAILS') el.open=true;
+   if(!mq.matches) tocd.open=false; });});
+ window.addEventListener('hashchange',openHash); openHash();
+ var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){
+   links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'0px 0px -70% 0px'});
+ document.querySelectorAll('main>section,main>details').forEach(function(s){io.observe(s);});
+})();
+</script></body></html>
